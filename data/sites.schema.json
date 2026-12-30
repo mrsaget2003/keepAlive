@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Sites gardés éveillés par keepAlive",
+  "type": "object",
+  "required": [
+    "sites"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "sites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "url"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Nom affiché. Doit être unique."
+          },
+          "url": {
+            "type": "string",
+            "description": "Adresse à pinger. Pour Supabase : https://XXXX.supabase.co"
+          },
+          "type": {
+            "enum": [
+              "http",
+              "supabase"
+            ],
+            "description": "Facultatif : deviné à partir de l'adresse."
+          },
+          "key": {
+            "type": "string",
+            "description": "Supabase seulement : clé publishable ou anon. Jamais la clé secrète."
+          },
+          "enabled": {
+            "type": "boolean",
+            "default": true,
+            "description": "false pour mettre ce site en pause."
+          },
+          "every": {
+            "enum": [
+              6,
+              12,
+              24,
+              72,
+              168
+            ],
+            "default": 72,
+            "description": "Fréquence : heures entre deux visites. 72 = tous les 3 jours."
+          },
+          "pings": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 10,
+            "description": "Nombre de pings par visite."
+          },
+          "gap": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60,
+            "default": 5,
+            "description": "Intervalle entre deux pings, en secondes. Une visite dure 5 minutes au plus."
+          }
+        }
+      }
+    }
+  }
+}

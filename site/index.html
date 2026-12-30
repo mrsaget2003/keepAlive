@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>keepAlive, le veilleur des services gratuits</title>
+<meta name="description" content="Supabase, MongoDB, Upstash : les services gratuits s'endorment quand personne ne vient. keepAlive leur rend visite depuis ton GitHub.">
+<meta name="theme-color" content="#ffc629">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body data-vue="ajouter">
+
+<header class="bandeau">
+  <div class="page barre">
+    <a class="accueil" href="#ajouter" aria-label="keepAlive, accueil"><svg class="logo" viewBox="-4 46 808 206" aria-hidden="true"><path fill="none" stroke="#17305C" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" d="M8 58V192M58 108 10 156M29 138 62 192"/><path d="M98 156A37 37 0 1 1 170 156Z" fill="#fff"/><circle class="pupille" cx="134" cy="139" r="13" fill="#17305C"/><path class="volet" d="M98 156A37 37 0 1 1 170 156Z" fill="#E29A00"/><path d="M92.8 158H175.2A42 42 0 1 0 161 182.2" fill="none" stroke="#17305C" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M212 156A37 37 0 1 1 284 156Z" fill="#fff"/><circle class="pupille" cx="248" cy="139" r="13" fill="#17305C"/><path class="volet" d="M212 156A37 37 0 1 1 284 156Z" fill="#E29A00"/><path d="M206.8 158H289.2A42 42 0 1 0 275 182.2" fill="none" stroke="#17305C" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="#17305C" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" d="M320 108V240"/><circle fill="none" stroke="#17305C" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" cx="362" cy="150" r="42"/><path fill="none" stroke="#17305C" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" d="M434 192 478 62 522 192M449 150H507"/><path fill="none" stroke="#17305C" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" d="M552 58V192M584 108V192M612 108 644 192 676 108"/><circle cx="584" cy="72" r="10" fill="#17305C"/><path d="M706.8 158H789.2A42 42 0 1 0 775 182.2" fill="none" stroke="#17305C" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <nav aria-label="Écrans">
+      <a href="#ajouter"><svg class="icone" aria-hidden="true"><use href="icons.svg#circle-plus"/></svg>Ajouter</a>
+      <a href="#ronde"><svg class="icone" aria-hidden="true"><use href="icons.svg#list-check"/></svg><span>Ma ronde <span id="nombre"></span></span></a>
+      <a href="#infos"><svg class="icone" aria-hidden="true"><use href="icons.svg#circle-info"/></svg>Infos</a>
+    </nav>
+    <a class="compte" href="#connexion"><svg class="icone" aria-hidden="true"><use href="icons.svg#github"/></svg><span id="compte">Connecter</span></a>
+  </div>
+  <div class="page scene">
+    <div>
+      <h1 id="titre" tabindex="-1">Garde tes services gratuits éveillés</h1>
+      <p id="sous-titre" role="status">Choisis un service, règle son rythme, et ton GitHub passe le voir.</p>
+    </div>
+    <svg class="veilleur" id="veilleur" viewBox="82 98 218 68" aria-hidden="true"><g transform="translate(0)"><path class="blanc" d="M98 156A37 37 0 1 1 170 156Z"/><circle class="pupille" cx="134" cy="139" r="13"/><path class="croix" d="M124 129l20 20m0-20l-20 20"/><path class="volet" d="M98 156A37 37 0 1 1 170 156Z"/><path class="anneau" d="M92.2 158A42 42 0 1 1 175.8 158Z"/></g><g transform="translate(114)"><path class="blanc" d="M98 156A37 37 0 1 1 170 156Z"/><circle class="pupille" cx="134" cy="139" r="13"/><path class="croix" d="M124 129l20 20m0-20l-20 20"/><path class="volet" d="M98 156A37 37 0 1 1 170 156Z"/><path class="anneau" d="M92.2 158A42 42 0 1 1 175.8 158Z"/></g></svg>
+  </div>
+</header>
+
+<main class="page">
+
+  <section data-ecran="ajouter modifier" class="choix">
+    <div id="services">
+      <h2>Qui veux-tu réveiller ?</h2>
+      <ul></ul>
+    </div>
+
+    <form id="reglages" class="panneau" novalidate>
+      <a class="retour" href="#ajouter"><svg class="icone" aria-hidden="true"><use href="icons.svg#arrow-left"/></svg><span>Services</span></a>
+      <div class="entete">
+        <h2 id="service" tabindex="-1"></h2>
+        <p id="note"><span></span> <a target="_blank" rel="noopener"></a></p>
+      </div>
+      <div class="champ" data-nom hidden>
+        <label for="name">Nom dans ta ronde</label>
+        <input id="name" name="name" autocomplete="off">
+      </div>
+      <div class="adresses">
+      <div class="champ">
+        <label for="url"></label>
+        <input id="url" name="url" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url">
+      </div>
+      <div class="champ" data-cle>
+        <label for="key">Clé publishable (ou anon)</label>
+        <input id="key" name="key" autocomplete="off" autocapitalize="none" spellcheck="false">
+      </div>
+      </div>
+      <fieldset>
+        <legend>Temps entre deux visites</legend>
+        <div class="frequences"></div>
+      </fieldset>
+      <div class="paire">
+          <div class="champ">
+            <label for="pings">Pings par visite</label>
+            <div class="compteur">
+              <button type="button" data-pas="-1" aria-label="Moins de pings"><svg class="icone" aria-hidden="true"><use href="icons.svg#minus"/></svg></button>
+              <input id="pings" name="pings" type="number" min="1" max="30" inputmode="numeric">
+              <button type="button" data-pas="1" aria-label="Plus de pings"><svg class="icone" aria-hidden="true"><use href="icons.svg#plus"/></svg></button>
+            </div>
+          </div>
+          <div class="champ">
+            <label for="gap">Intervalle (s)</label>
+            <div class="compteur">
+              <button type="button" data-pas="-1" aria-label="Moins de secondes"><svg class="icone" aria-hidden="true"><use href="icons.svg#minus"/></svg></button>
+              <input id="gap" name="gap" type="number" min="0" max="60" inputmode="numeric">
+              <button type="button" data-pas="1" aria-label="Plus de secondes"><svg class="icone" aria-hidden="true"><use href="icons.svg#plus"/></svg></button>
+            </div>
+          </div>
+      </div>
+      <div class="verdict" aria-live="polite"><div><p id="verdict"></p><p id="duree"></p></div></div>
+      <p class="erreur" role="alert" hidden></p>
+      <button class="plein"></button>
+    </form>
+  </section>
+
+  <section data-ecran="ronde" hidden>
+    <p class="avis" id="avis" role="status" hidden><span></span> <button type="button" class="contour" hidden></button></p>
+    <div class="appel" id="brancher">
+      <p>Ces services attendent. Leur première visite part dès que ton GitHub est connecté.</p>
+      <a class="plein" href="#connexion"><svg class="icone" aria-hidden="true"><use href="icons.svg#github"/></svg>Connecter GitHub</a>
+    </div>
+    <div class="appel" id="vide">
+      <p>Choisis un premier service. Tu peux tout préparer avant de connecter GitHub.</p>
+      <a class="plein" href="#ajouter"><svg class="icone" aria-hidden="true"><use href="icons.svg#circle-plus"/></svg>Choisir un service</a>
+    </div>
+    <ul class="liste" id="liste"></ul>
+    <button type="button" class="contour" id="tout"><svg class="icone" aria-hidden="true"><use href="icons.svg#bell"/></svg>Réveiller tout le monde</button>
+  </section>
+
+  <section data-ecran="connexion" class="connexion" hidden>
+    <form id="acces" class="panneau" data-etape="1" novalidate>
+      <div data-etape="1">
+        <h2>1. Crée ta copie de keepAlive</h2>
+        <p>GitHub ouvre un formulaire déjà rempli. Garde la copie en « Private » si tu surveilles une base Supabase.</p>
+        <a class="contour" id="copier" target="_blank" rel="noopener">Créer ma copie<svg class="icone" aria-hidden="true"><use href="icons.svg#arrow-up-right-from-square"/></svg></a>
+        <div class="champ">
+          <label for="repo">Nom de ta copie</label>
+          <input id="repo" name="repo" placeholder="ton-compte/mon-keepalive" autocomplete="off" autocapitalize="none" spellcheck="false">
+        </div>
+      </div>
+      <div data-etape="2">
+        <button type="button" class="retour" id="etape-1"><svg class="icone" aria-hidden="true"><use href="icons.svg#arrow-left"/></svg><span>Ta copie</span></button>
+        <h2>2. Donne l'accès à cette page</h2>
+        <p>Dans « Repository access », choisis « Only select repositories », puis ta copie. Les droits sont déjà remplis.</p>
+        <a class="contour" id="jeton" target="_blank" rel="noopener">Créer un jeton<svg class="icone" aria-hidden="true"><use href="icons.svg#arrow-up-right-from-square"/></svg></a>
+        <div class="champ">
+          <label for="token">Ton jeton</label>
+          <input id="token" name="token" type="password" placeholder="github_pat_…" autocomplete="off">
+        </div>
+        <label class="case"><input type="checkbox" name="garder"> Rester connecté sur cet appareil</label>
+      </div>
+      <p class="erreur" role="alert" hidden></p>
+      <button class="plein"></button>
+    </form>
+    <div class="panneau" id="branche" hidden>
+      <h2></h2>
+      <p>Sa ronde passe toutes les 6 heures et visite les services dont c'est le tour.</p>
+      <a class="contour" target="_blank" rel="noopener">Ouvrir sur GitHub<svg class="icone" aria-hidden="true"><use href="icons.svg#arrow-up-right-from-square"/></svg></a>
+      <button type="button" class="contour" id="quitter">Déconnecter</button>
+    </div>
+    <div class="aparte">
+      <h2>Pourquoi GitHub ?</h2>
+      <p>keepAlive n'a pas de serveur. C'est ta copie qui garde la liste et qui fait la ronde, même quand ton ordinateur est éteint.</p>
+      <p>Le jeton reste dans ce navigateur et ne part que vers GitHub. Tu peux le supprimer quand tu veux.</p>
+    </div>
+  </section>
+
+  <section data-ecran="infos" class="infos-page" hidden>
+    <div>
+      <h2>Quand chacun s'endort</h2>
+      <table>
+        <thead><tr><th scope="col">Service gratuit</th><th scope="col">Rythme à choisir</th></tr></thead>
+        <tbody id="delais"></tbody>
+      </table>
+      <p class="petit">Relevé le 30 décembre 2026 dans la documentation de chaque service.</p>
+    </div>
+    <div>
+      <h2>Questions</h2>
+      <details><summary>Que se passe-t-il pendant une visite ?<svg class="icone" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></summary><p>GitHub envoie quelques requêtes au service, espacées de quelques secondes : ce sont les pings. Avec les réglages de départ, il en envoie 10 en 45 secondes.</p></details>
+      <details><summary>Où est enregistrée ma liste ?<svg class="icone" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></summary><p>Dans ta copie sur GitHub, fichier <code>data/sites.json</code>. Avant la connexion, elle reste dans cet onglet.</p><p>Une copie publique est lisible par tous : la page refuse d'y mettre une clé Supabase.</p></details>
+      <details><summary>Comment garder MongoDB ou Redis ?<svg class="icone" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></summary><p>Ajoute à ton application une page, par exemple <code>/health</code>, qui lit la base. Donne ensuite son adresse ici.</p></details>
+      <details><summary>Pourquoi Render se rendort quand même ?<svg class="icone" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></summary><p>Il s'endort après 15 minutes, et la ronde passe au plus toutes les 6 heures. keepAlive peut le réveiller, pas le garder éveillé.</p></details>
+      <details><summary>Est-ce que l'heure est exacte ?<svg class="icone" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></summary><p>Non. Le planificateur de GitHub prend parfois du retard.</p></details>
+      <details><summary>Est-ce que c'est gratuit ?<svg class="icone" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></summary><p>Oui dans une copie publique. Dans une copie privée, la ronde utilise tes minutes GitHub Actions : un compte gratuit en a 2 000 par mois, et les réglages de départ en prennent environ 120 à 250.</p></details>
+      <p class="petit"><a href="https://github.com/mrsaget2003/keepAlive">Code source et mode d'emploi</a><br>Icônes : <a href="https://fontawesome.com">Font Awesome Free</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    </div>
+  </section>
+</main>
+
+<template id="oeil">
+  <svg class="oeil" viewBox="82 98 104 104" aria-hidden="true">
+    <path class="blanc" d="M98 156A37 37 0 1 1 170 156Z"/>
+    <circle class="pupille" cx="134" cy="139" r="13"/>
+    <path class="croix" d="M124 129l20 20m0-20l-20 20"/>
+    <path class="volet" d="M98 156A37 37 0 1 1 170 156Z"/>
+    <path class="anneau" d="M92.8 158H175.2A42 42 0 1 0 161 182.2"/>
+  </svg>
+</template>
+
+<template id="ligne">
+  <li>
+    <div class="infos">
+      <h2></h2>
+      <p class="etat"></p>
+      <p class="rythme"></p>
+    </div>
+    <div class="actions">
+      <button type="button" data-action="wake"><svg class="icone" aria-hidden="true"><use href="icons.svg#bell"/></svg>Réveiller</button>
+      <button type="button" data-action="pause"><svg class="icone" aria-hidden="true"><use/></svg></button>
+      <button type="button" data-action="edit"><svg class="icone" aria-hidden="true"><use href="icons.svg#pen"/></svg></button>
+      <button type="button" data-action="remove"><svg class="icone" aria-hidden="true"><use href="icons.svg#trash-can"/></svg><span></span></button>
+    </div>
+  </li>
+</template>
+
+<noscript><p class="page">Cette page a besoin de JavaScript.</p></noscript>
+</body>
+</html>

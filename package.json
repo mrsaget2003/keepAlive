@@ -1,0 +1,14 @@
+{
+  "name": "keepalive",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Garde éveillés les services gratuits qui se mettent en veille.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node keepalive.mjs web",
+    "ping": "node keepalive.mjs ping",
+    "test": "node --test"
+  }
+}

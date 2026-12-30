@@ -1,0 +1,33 @@
+name: Ronde
+
+on:
+  schedule:
+    - cron: "17 */6 * * *" # la ronde passe toutes les 6 h et ne réveille que les sites dus
+  push: # un site vient d'être ajouté ou modifié
+    branches: [main]
+    paths: [data/sites.json]
+  workflow_dispatch: # bouton « Réveiller » de la page web
+    inputs:
+      site:
+        description: Nom du site à réveiller, ou * pour tous
+        default: "*"
+
+permissions:
+  contents: write # pour écrire le carnet sur la branche « status »
+
+concurrency: # une seule ronde à la fois
+  group: ronde
+
+jobs:
+  ronde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node keepalive.mjs round
+        env:
+          WAKE: ${{ inputs.site }}
+          TARGETS: ${{ secrets.TARGETS }} # facultatif
