@@ -32,4 +32,6 @@ Les services sont dans `site/services.js`, seule source pour la liste, les Infos
 
 ## Publication
 
+L'image de partage est `site/og.jpg` (1200 x 630, moins de 300 Ko) : `brand/og.py` pour les yeux en 3D, `brand/og.html` pour le titre. Si le titre du bandeau change, la refaire.
+
 `.github/workflows/site.yml` publie `site/` depuis le repo d'origine seulement. Pas d'étape de construction : ce qui est dans `site/` est ce qui est servi. Le lien de copie demande que le repo d'origine soit un « Template repository ».

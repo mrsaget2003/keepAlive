@@ -3,3 +3,4 @@ node_modules/
 .playwright-mcp/
 .claude/settings.local.json
 site/icon.svg
+brand/og-yeux.png

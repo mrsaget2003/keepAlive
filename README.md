@@ -116,7 +116,7 @@ flowchart LR
 
 Laisse `data/sites.json` vide dans ce repo : chaque copie part de son contenu. Mets ta propre liste dans une copie privée, comme tout le monde.
 
-Si tu changes le nom du compte ou du repo, mets-le à jour dans `.github/workflows/site.yml` et en haut de `site/app.js`.
+Si tu changes le nom du compte ou du repo, mets-le à jour dans `.github/workflows/site.yml`, en haut de `site/app.js` et dans les balises `og:` de `site/index.html`.
 
 ## Développer
 
@@ -152,5 +152,7 @@ Le nom s'écrit **keepAlive**. Ses deux premiers « e » sont des yeux : c'est t
 | Corail | `#D9402B` | Panne, et rien d'autre |
 
 Police : [Rubik](https://fonts.google.com/specimen/Rubik), en 400 et 500, sous [licence OFL](site/fonts/OFL.txt). Icônes : [Font Awesome Free](https://fontawesome.com), sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+L'image de partage `site/og.jpg` se refait en deux temps : `blender -b --factory-startup -P brand/og.py -- brand/og-yeux.png` calcule les yeux en 3D, puis `brand/og.html`, capturée en 1200 x 630, ajoute le logo et le titre.
 
 Licence [MIT](LICENSE).
