@@ -106,40 +106,6 @@ flowchart LR
 | `Aucune réponse à temps` | Ouvre l'adresse dans ton navigateur. Si elle marche, clique sur **Réveiller**. |
 | `Ce jeton n'a pas les droits` | Il lui faut **Contents** et **Actions** en « Read and write ». |
 
-## Mettre la page en ligne
-
-À faire une fois, dans le repo d'origine, qui doit être public :
-
-1. **Settings > Pages > Source** : choisis **GitHub Actions**.
-2. **Settings > General** : coche **Template repository**, pour que les autres puissent en faire une copie.
-3. Pousse sur `main`, ou lance **Actions > Page web > Run workflow**.
-
-Laisse `data/sites.json` vide dans ce repo : chaque copie part de son contenu. Mets ta propre liste dans une copie privée, comme tout le monde.
-
-Si tu changes le nom du compte ou du repo, mets-le à jour dans `.github/workflows/site.yml`, en haut de `site/app.js` et dans les balises `og:` de `site/index.html`.
-
-## Développer
-
-Il faut [Node 22 ou plus](https://nodejs.org). Aucune dépendance à installer.
-
-```sh
-npm start                          # la page, en local
-npm test                           # les tests
-node keepalive.mjs --help          # gérer la liste depuis le terminal
-```
-
-```
-site/            la page web
-site/core.js     les règles, partagées par la page et la ronde
-site/services.js les services proposés et leurs délais
-site/icons.svg   les icônes Font Awesome utilisées
-data/            ta liste et son schéma
-lib/             visites, carnet, aperçu local
-keepalive.mjs    les commandes
-supabase/        le SQL à exécuter dans chaque projet Supabase
-brand/           logo, icône, yeux
-```
-
 ## La marque
 
 Le nom s'écrit **keepAlive**. Ses deux premiers « e » sont des yeux : c'est tout le logo.
